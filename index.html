@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Servicios Generales Grupo 22: ferretería, cerrajería, fotografía, limpieza y cabina de internet en Arequipa.">
+    <title>Inicio | Servicios Generales - Grupo 22</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- ========== ENCABEZADO ========== -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="index.html" class="logo" aria-label="Ir al inicio">
+                <span class="logo-icono">G22</span>
+                <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+            </a>
+
+            <nav class="menu" id="menu-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería</a></li>
+                    <li><a href="fotografia.html">Fotografía</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e Internet</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="acciones">
+                <button type="button" class="btn-icono" id="btn-tema" aria-label="Cambiar tema claro u oscuro">🌙</button>
+                <button type="button" class="btn-icono" id="btn-carrito" aria-label="Abrir carrito de compras">
+                    🛒<span class="contador-carrito" id="contador-carrito">0</span>
+                </button>
+                <button type="button" class="btn-icono btn-menu" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Portada -->
+        <section class="hero">
+            <div class="contenedor hero-contenido">
+                <div class="hero-texto">
+                    <span class="etiqueta">Grupo 22 · Cerro Colorado</span>
+                    <h1>Todo para tu hogar <span>en un solo lugar</span></h1>
+                    <p>Compra herramientas, haz una copia de llave, reserva una sesión de fotos o imprime tus trabajos. Cinco servicios, una sola tienda y un solo carrito.</p>
+                    <div class="hero-botones">
+                        <a href="#servicios" class="btn btn-primario">Ver servicios</a>
+                        <a href="contacto.html" class="btn btn-contorno">Contáctanos</a>
+                    </div>
+                    <ul class="hero-datos">
+                        <li><strong>5</strong><span>servicios</span></li>
+                        <li><strong>+500</strong><span>clientes atendidos</span></li>
+                        <li><strong>+10</strong><span>años de experiencia</span></li>
+                    </ul>
+                </div>
+                <div class="hero-mosaico">
+                    <img src="img/ferreteria/banner.webp" alt="Herramientas de ferretería" width="400" height="190">
+                    <img src="img/fotografia/trabajo1.webp" alt="Retrato del estudio Galaxia Fotos" width="400" height="190">
+                    <img src="img/cerrajeria/banner.webp" alt="Cerrajería y llaves" width="400" height="190">
+                    <img src="img/limpieza/cabina.webp" alt="Cabina de internet" width="400" height="190">
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios -->
+        <section class="seccion" id="servicios">
+            <div class="contenedor">
+                <div class="titulo-seccion revelar">
+                    <span class="etiqueta">Nuestros servicios</span>
+                    <h2>¿Qué necesitas hoy?</h2>
+                    <p>Elige un servicio para ver sus productos, precios y cotizadores en línea.</p>
+                </div>
+                <div class="grid-servicios">
+                    <article class="tarjeta-servicio revelar">
+                        <img src="img/ferreteria/taladro.webp" alt="Taladro inalámbrico" width="400" height="180">
+                        <div class="tarjeta-servicio-cuerpo">
+                            <h3>🔧 Ferretería</h3>
+                            <p>Herramientas, material eléctrico, construcción y seguridad de las mejores marcas.</p>
+                            <a href="ferreteria.html" class="btn btn-primario">Ver productos</a>
+                        </div>
+                    </article>
+                    <article class="tarjeta-servicio revelar">
+                        <img src="img/cerrajeria/copia-llave.webp" alt="Juego de llaves" width="400" height="180">
+                        <div class="tarjeta-servicio-cuerpo">
+                            <h3>🔑 Cerrajería y llaves</h3>
+                            <p>Copias de llaves, cerraduras digitales, candados y apertura de puertas.</p>
+                            <a href="cerrajeria.html" class="btn btn-primario">Ver productos</a>
+                        </div>
+                    </article>
+                    <article class="tarjeta-servicio revelar">
+                        <img src="img/fotografia/trabajo4.webp" alt="Sesión fotográfica con luces de neón" width="400" height="180">
+                        <div class="tarjeta-servicio-cuerpo">
+                            <h3>📸 Galaxia Fotos</h3>
+                            <p>Retratos, eventos, cosplay y fotografía comercial. Cotiza tu sesión al instante.</p>
+                            <a href="fotografia.html" class="btn btn-primario">Ver estudio</a>
+                        </div>
+                    </article>
+                    <article class="tarjeta-servicio revelar">
+                        <img src="img/limpieza/limpieza.webp" alt="Productos de limpieza" width="400" height="180">
+                        <div class="tarjeta-servicio-cuerpo">
+                            <h3>🧹 Limpieza e internet 💻</h3>
+                            <p>Artículos de limpieza y cabina con internet, impresiones y escaneos.</p>
+                            <a href="limpieza-internet.html" class="btn btn-primario">Ver más</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beneficios -->
+        <section class="seccion seccion-alterna">
+            <div class="contenedor">
+                <div class="titulo-seccion revelar">
+                    <span class="etiqueta">¿Por qué elegirnos?</span>
+                    <h2>Rápido, cerca y confiable</h2>
+                </div>
+                <ul class="grid-beneficios">
+                    <li class="beneficio revelar"><span class="beneficio-icono">🛒</span><h3>Un solo carrito</h3><p>Agrega productos de todas las tiendas y paga una sola vez.</p></li>
+                    <li class="beneficio revelar"><span class="beneficio-icono">🧮</span><h3>Cotiza en línea</h3><p>Calcula el precio de tu sesión de fotos o de la cabina al instante.</p></li>
+                    <li class="beneficio revelar"><span class="beneficio-icono">🏷️</span><h3>Cupones</h3><p>Usa el cupón <strong>UTP22</strong> y obtén 10 % de descuento.</p></li>
+                    <li class="beneficio revelar"><span class="beneficio-icono">🚨</span><h3>Emergencias</h3><p>Cerrajería de emergencia los domingos por teléfono.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Horarios: JS indica si está abierto y resalta el día de hoy -->
+        <section class="seccion" id="horarios">
+            <div class="contenedor dos-columnas">
+                <div class="revelar">
+                    <span class="etiqueta">Horarios</span>
+                    <h2>¿Estamos abiertos?</h2>
+                    <p class="estado-atencion" id="estado-atencion">Consultando horario...</p>
+                    <p>Visítanos en Cerro Colorado, Arequipa. El día de hoy aparece resaltado en la tabla.</p>
+                    <a href="https://maps.google.com/?q=Cerro+Colorado+Arequipa" target="_blank" rel="noopener" class="btn btn-contorno">📍 Ver en Google Maps</a>
+                </div>
+                <div class="revelar">
+                    <div class="tabla-contenedor">
+                <table class="tabla" id="tabla-horarios">
+                    <caption>Horario de atención</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Día</th>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Servicio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-dia="1-5">
+                            <th scope="row">Lunes a viernes</th>
+                            <td>8:00 a.m. - 8:00 p.m.</td>
+                            <td>Atención en tienda</td>
+                        </tr>
+                        <tr data-dia="6">
+                            <th scope="row">Sábado</th>
+                            <td>9:00 a.m. - 6:00 p.m.</td>
+                            <td>Atención en tienda</td>
+                        </tr>
+                        <tr data-dia="0">
+                            <th scope="row">Domingo</th>
+                            <td>Cerrado</td>
+                            <td>Emergencias de cerrajería por teléfono</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preguntas frecuentes (acordeón) -->
+        <section class="seccion seccion-alterna" id="preguntas">
+            <div class="contenedor">
+                <div class="titulo-seccion revelar">
+                    <span class="etiqueta">Preguntas frecuentes</span>
+                    <h2>Resolvemos tus dudas</h2>
+                </div>
+                <div class="acordeon revelar">
+                    <div class="acordeon-item">
+                        <h3><button type="button" class="acordeon-boton" aria-expanded="false">¿Cómo funciona el carrito?</button></h3>
+                        <div class="acordeon-respuesta"><div><p>Presiona “Agregar” en cualquier producto o cotización. El carrito se guarda aunque cambies de página y calcula el total automáticamente.</p></div></div>
+                    </div>
+                    <div class="acordeon-item">
+                        <h3><button type="button" class="acordeon-boton" aria-expanded="false">¿Tienen cupones de descuento?</button></h3>
+                        <div class="acordeon-respuesta"><div><p>Sí. En el carrito presiona “Cupón” y escribe <strong>UTP22</strong> (10 %) o <strong>GRUPO22</strong> (15 %).</p></div></div>
+                    </div>
+                    <div class="acordeon-item">
+                        <h3><button type="button" class="acordeon-boton" aria-expanded="false">¿Hacen copias de llaves al momento?</button></h3>
+                        <div class="acordeon-respuesta"><div><p>Sí, una copia simple está lista en menos de 10 minutos. Las llaves especiales pueden tardar un día.</p></div></div>
+                    </div>
+                    <div class="acordeon-item">
+                        <h3><button type="button" class="acordeon-boton" aria-expanded="false">¿Cómo reservo una sesión de fotos?</button></h3>
+                        <div class="acordeon-respuesta"><div><p>Entra a Galaxia Fotos, usa el cotizador, agrega la reserva al carrito y finaliza el pedido. Te llamaremos para coordinar la fecha.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA (igual en todas las páginas) ========== -->
+    <footer class="pie">
+        <div class="contenedor pie-grid">
+            <div>
+                <a href="index.html" class="logo">
+                    <span class="logo-icono">G22</span>
+                    <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+                </a>
+                <p>Ferretería, cerrajería, fotografía, limpieza y cabina de internet: todo lo que tu hogar necesita en un solo lugar.</p>
+            </div>
+            <div>
+                <h2>Servicios</h2>
+                <ul>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería y llaves</a></li>
+                    <li><a href="fotografia.html">Galaxia Fotos</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e internet</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <ul>
+                    <li>📞 999 999 999</li>
+                    <li>✉️ contacto@serviciosgenerales.pe</li>
+                    <li>📍 Cerro Colorado, Arequipa</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="pie-copy">© <span id="anio">2026</span> Servicios Generales - Grupo 22 | Taller de Programación Web - UTP</p>
+    </footer>
+
+    <!-- ========== CARRITO LATERAL (lo controla js/main.js) ========== -->
+    <div class="fondo-oscuro" id="fondo-oscuro"></div>
+    <aside class="carrito" id="carrito" aria-label="Carrito de compras">
+        <div class="carrito-cabecera">
+            <h2>🛒 Tu carrito</h2>
+            <button type="button" class="btn-icono" id="btn-cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+        </div>
+        <ul class="lista-carrito" id="lista-carrito"></ul>
+        <div class="carrito-resumen">
+            <div class="fila-resumen"><span>Subtotal</span><span id="carrito-subtotal">S/ 0.00</span></div>
+            <div class="fila-resumen descuento"><span id="carrito-texto-descuento">Descuento</span><span id="carrito-descuento">- S/ 0.00</span></div>
+            <div class="fila-resumen total"><span>Total</span><span id="carrito-total">S/ 0.00</span></div>
+            <div class="carrito-botones">
+                <button type="button" class="btn btn-suave" id="btn-cupon">🏷️ Cupón</button>
+                <button type="button" class="btn btn-peligro" id="btn-vaciar">Vaciar</button>
+                <button type="button" class="btn btn-primario" id="btn-finalizar">Finalizar pedido</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Aviso flotante -->
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

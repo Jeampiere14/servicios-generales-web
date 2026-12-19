@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galaxia Fotos: galería de trabajos y cotizador de sesiones fotográficas.">
+    <title>Galaxia Fotos | Servicios Generales - Grupo 22</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/galeria.js" defer></script>
+    <script src="js/cotizador.js" defer></script>
+</head>
+<body>
+    <!-- ========== ENCABEZADO ========== -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="index.html" class="logo" aria-label="Ir al inicio">
+                <span class="logo-icono">G22</span>
+                <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+            </a>
+
+            <nav class="menu" id="menu-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería</a></li>
+                    <li><a href="fotografia.html" aria-current="page">Fotografía</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e Internet</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="acciones">
+                <button type="button" class="btn-icono" id="btn-tema" aria-label="Cambiar tema claro u oscuro">🌙</button>
+                <button type="button" class="btn-icono" id="btn-carrito" aria-label="Abrir carrito de compras">
+                    🛒<span class="contador-carrito" id="contador-carrito">0</span>
+                </button>
+                <button type="button" class="btn-icono btn-menu" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-foto">
+            <div class="contenedor">
+                <img src="img/fotografia/logo.webp" alt="Logo de Galaxia Fotos" width="130" height="130">
+                <div>
+                    <p class="migas"><a href="index.html">Inicio</a> / Fotografía</p>
+                    <h1>Galaxia Fotos</h1>
+                    <p>Captura el universo en un instante. Retratos, eventos, cosplay y fotografía comercial con más de 10 años de experiencia.</p>
+                    <a href="#cotizador" class="btn btn-primario">Cotizar mi sesión</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería: al hacer clic se abre la ventana modal (js/galeria.js) -->
+        <section class="seccion" id="galeria">
+            <div class="contenedor">
+                <div class="titulo-seccion revelar">
+                    <span class="etiqueta">Portafolio</span>
+                    <h2>Nuestros trabajos</h2>
+                    <p>Haz clic en una foto para verla en grande. Usa las flechas del teclado para avanzar y Esc para cerrar.</p>
+                </div>
+                <div class="galeria revelar" id="galeria-fotos">
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo1.webp" alt="Retratos estelares" width="300" height="300" loading="lazy">
+                        <span>Retratos estelares</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo2.webp" alt="Siluetas" width="300" height="300" loading="lazy">
+                        <span>Siluetas</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo3.webp" alt="Eventos de antaño" width="300" height="300" loading="lazy">
+                        <span>Eventos de antaño</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo4.webp" alt="Recreativas" width="300" height="300" loading="lazy">
+                        <span>Recreativas</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo5.webp" alt="Sesión de parejas" width="300" height="300" loading="lazy">
+                        <span>Sesión de parejas</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo6.webp" alt="Modelaje" width="300" height="300" loading="lazy">
+                        <span>Modelaje</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo7.webp" alt="Cosplay" width="300" height="300" loading="lazy">
+                        <span>Cosplay</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo8.webp" alt="Cosplay II" width="300" height="300" loading="lazy">
+                        <span>Cosplay II</span>
+                    </button>
+                    <button type="button" class="foto">
+                        <img src="img/fotografia/trabajo9.webp" alt="Publicitario" width="300" height="300" loading="lazy">
+                        <span>Publicitario</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cotizador de sesiones (js/cotizador.js) -->
+        <section class="seccion seccion-alterna" id="cotizador">
+            <div class="contenedor">
+                <div class="titulo-seccion revelar">
+                    <span class="etiqueta">Cotizador</span>
+                    <h2>Calcula el precio de tu sesión</h2>
+                    <p>El total se actualiza en tiempo real. Desde 4 horas tienes 10 % de descuento.</p>
+                </div>
+                <div class="cotizador">
+                    <form class="panel" id="form-foto">
+                        <div class="grupo-campo">
+                            <label for="tipo-sesion">Tipo de sesión</label>
+                            <select id="tipo-sesion"></select>
+                        </div>
+                        <div class="grupo-campo">
+                            <label for="horas-sesion">Duración: <output id="valor-horas" for="horas-sesion">2 horas</output></label>
+                            <input type="range" id="horas-sesion" min="1" max="8" value="2">
+                        </div>
+                        <fieldset>
+                            <legend>Extras opcionales</legend>
+                            <label class="opcion"><input type="checkbox" class="extra-foto" value="Álbum impreso" data-precio="80"><span>Álbum impreso (20 fotos)</span><strong>S/ 80</strong></label>
+                            <label class="opcion"><input type="checkbox" class="extra-foto" value="Edición premium" data-precio="50"><span>Edición premium</span><strong>S/ 50</strong></label>
+                            <label class="opcion"><input type="checkbox" class="extra-foto" value="Video resumen" data-precio="150"><span>Video resumen de 1 minuto</span><strong>S/ 150</strong></label>
+                        </fieldset>
+                    </form>
+                    <aside class="panel resumen-cotizacion" aria-live="polite">
+                        <h3>Resumen de tu sesión</h3>
+                        <ul class="detalle-lista" id="detalle-foto"></ul>
+                        <div class="total-grande"><span>Total</span><strong id="total-foto">S/ 0.00</strong></div>
+                        <p class="nota" id="nota-foto"></p>
+                        <button type="button" class="btn btn-primario btn-bloque" id="btn-reservar-foto">Agregar reserva al carrito</button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Ventana modal de la galería -->
+    <div class="modal" id="modal-galeria" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+        <button type="button" class="modal-boton modal-cerrar" id="modal-cerrar" aria-label="Cerrar">✕</button>
+        <button type="button" class="modal-boton modal-anterior" id="modal-anterior" aria-label="Foto anterior">‹</button>
+        <figure class="modal-contenido">
+            <img id="modal-imagen" src="img/fotografia/trabajo1.webp" alt="">
+            <figcaption><span id="modal-titulo"></span><span class="modal-contador" id="modal-contador"></span></figcaption>
+        </figure>
+        <button type="button" class="modal-boton modal-siguiente" id="modal-siguiente" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <!-- ========== PIE DE PÁGINA (igual en todas las páginas) ========== -->
+    <footer class="pie">
+        <div class="contenedor pie-grid">
+            <div>
+                <a href="index.html" class="logo">
+                    <span class="logo-icono">G22</span>
+                    <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+                </a>
+                <p>Ferretería, cerrajería, fotografía, limpieza y cabina de internet: todo lo que tu hogar necesita en un solo lugar.</p>
+            </div>
+            <div>
+                <h2>Servicios</h2>
+                <ul>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería y llaves</a></li>
+                    <li><a href="fotografia.html">Galaxia Fotos</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e internet</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <ul>
+                    <li>📞 999 999 999</li>
+                    <li>✉️ contacto@serviciosgenerales.pe</li>
+                    <li>📍 Cerro Colorado, Arequipa</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="pie-copy">© <span id="anio">2026</span> Servicios Generales - Grupo 22 | Taller de Programación Web - UTP</p>
+    </footer>
+
+    <!-- ========== CARRITO LATERAL (lo controla js/main.js) ========== -->
+    <div class="fondo-oscuro" id="fondo-oscuro"></div>
+    <aside class="carrito" id="carrito" aria-label="Carrito de compras">
+        <div class="carrito-cabecera">
+            <h2>🛒 Tu carrito</h2>
+            <button type="button" class="btn-icono" id="btn-cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+        </div>
+        <ul class="lista-carrito" id="lista-carrito"></ul>
+        <div class="carrito-resumen">
+            <div class="fila-resumen"><span>Subtotal</span><span id="carrito-subtotal">S/ 0.00</span></div>
+            <div class="fila-resumen descuento"><span id="carrito-texto-descuento">Descuento</span><span id="carrito-descuento">- S/ 0.00</span></div>
+            <div class="fila-resumen total"><span>Total</span><span id="carrito-total">S/ 0.00</span></div>
+            <div class="carrito-botones">
+                <button type="button" class="btn btn-suave" id="btn-cupon">🏷️ Cupón</button>
+                <button type="button" class="btn btn-peligro" id="btn-vaciar">Vaciar</button>
+                <button type="button" class="btn btn-primario" id="btn-finalizar">Finalizar pedido</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Aviso flotante -->
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

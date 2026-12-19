@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de contacto de Servicios Generales Grupo 22.">
+    <title>Contacto | Servicios Generales - Grupo 22</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/contacto.js" defer></script>
+</head>
+<body>
+    <!-- ========== ENCABEZADO ========== -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="index.html" class="logo" aria-label="Ir al inicio">
+                <span class="logo-icono">G22</span>
+                <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+            </a>
+
+            <nav class="menu" id="menu-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería</a></li>
+                    <li><a href="fotografia.html">Fotografía</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e Internet</a></li>
+                    <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="acciones">
+                <button type="button" class="btn-icono" id="btn-tema" aria-label="Cambiar tema claro u oscuro">🌙</button>
+                <button type="button" class="btn-icono" id="btn-carrito" aria-label="Abrir carrito de compras">
+                    🛒<span class="contador-carrito" id="contador-carrito">0</span>
+                </button>
+                <button type="button" class="btn-icono btn-menu" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="cabecera-pagina">
+            <div class="contenedor">
+                <p class="migas"><a href="index.html">Inicio</a> / Contacto</p>
+                <h1>Contáctanos</h1>
+                <p>¿Tienes una consulta, quieres una cotización o reservar un servicio? Escríbenos y te respondemos en menos de 24 horas.</p>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="contenedor contacto-grid">
+                <!-- novalidate: desactiva los globos del navegador, la validación la hace js/contacto.js -->
+                <form class="formulario" id="form-contacto" novalidate>
+                    <h2>Envíanos un mensaje</h2>
+                    <p class="alerta alerta-error" id="alerta-error" hidden></p>
+                    <p class="alerta alerta-exito" id="alerta-exito" hidden></p>
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. María López" autocomplete="name">
+                        <small class="mensaje-error" id="error-nombre"></small>
+                    </div>
+                    <div class="grid-campos">
+                        <div class="campo">
+                            <label for="correo">Correo electrónico *</label>
+                            <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" autocomplete="email">
+                            <small class="mensaje-error" id="error-correo"></small>
+                        </div>
+                        <div class="campo">
+                            <label for="telefono">Celular *</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="9XXXXXXXX" maxlength="9" autocomplete="tel">
+                            <small class="mensaje-error" id="error-telefono"></small>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="servicio">Servicio de interés *</label>
+                        <select id="servicio" name="servicio">
+                            <option value="">-- Selecciona un servicio --</option>
+                            <option value="ferreteria">Ferretería</option>
+                            <option value="cerrajeria">Cerrajería y llaves</option>
+                            <option value="fotografia">Galaxia Fotos</option>
+                            <option value="limpieza">Artículos de limpieza</option>
+                            <option value="cabina">Cabina de internet</option>
+                        </select>
+                        <small class="mensaje-error" id="error-servicio"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="mensaje">Mensaje * <span class="contador-caracteres" id="contador-mensaje">0 / 300</span></label>
+                        <textarea id="mensaje" name="mensaje" maxlength="300" placeholder="Cuéntanos qué necesitas..."></textarea>
+                        <small class="mensaje-error" id="error-mensaje"></small>
+                    </div>
+                    <div class="campo">
+                        <div class="campo-check">
+                            <input type="checkbox" id="acepto" name="acepto">
+                            <label for="acepto">Acepto que Servicios Generales use mis datos solo para responder mi consulta.</label>
+                        </div>
+                        <small class="mensaje-error" id="error-acepto"></small>
+                    </div>
+                    <div class="botones-formulario">
+                        <button type="submit" class="btn btn-primario">Enviar mensaje</button>
+                        <button type="reset" class="btn btn-suave">Limpiar</button>
+                    </div>
+                </form>
+
+                <div>
+                    <p class="estado-atencion" id="estado-atencion">Consultando horario...</p>
+                    <ul class="datos-contacto">
+                        <li><span class="beneficio-icono">📞</span><div><strong>Teléfono / WhatsApp</strong><span>999 999 999</span></div></li>
+                        <li><span class="beneficio-icono">✉️</span><div><strong>Correo</strong><span>contacto@serviciosgenerales.pe</span></div></li>
+                        <li><span class="beneficio-icono">📍</span><div><strong>Dirección</strong><span>Cerro Colorado, Arequipa - Perú</span></div></li>
+                    </ul>
+                    <div class="tabla-contenedor">
+                <table class="tabla" id="tabla-horarios">
+                    <caption>Horario de atención</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Día</th>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Servicio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-dia="1-5">
+                            <th scope="row">Lunes a viernes</th>
+                            <td>8:00 a.m. - 8:00 p.m.</td>
+                            <td>Atención en tienda</td>
+                        </tr>
+                        <tr data-dia="6">
+                            <th scope="row">Sábado</th>
+                            <td>9:00 a.m. - 6:00 p.m.</td>
+                            <td>Atención en tienda</td>
+                        </tr>
+                        <tr data-dia="0">
+                            <th scope="row">Domingo</th>
+                            <td>Cerrado</td>
+                            <td>Emergencias de cerrajería por teléfono</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA (igual en todas las páginas) ========== -->
+    <footer class="pie">
+        <div class="contenedor pie-grid">
+            <div>
+                <a href="index.html" class="logo">
+                    <span class="logo-icono">G22</span>
+                    <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+                </a>
+                <p>Ferretería, cerrajería, fotografía, limpieza y cabina de internet: todo lo que tu hogar necesita en un solo lugar.</p>
+            </div>
+            <div>
+                <h2>Servicios</h2>
+                <ul>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería y llaves</a></li>
+                    <li><a href="fotografia.html">Galaxia Fotos</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e internet</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <ul>
+                    <li>📞 999 999 999</li>
+                    <li>✉️ contacto@serviciosgenerales.pe</li>
+                    <li>📍 Cerro Colorado, Arequipa</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="pie-copy">© <span id="anio">2026</span> Servicios Generales - Grupo 22 | Taller de Programación Web - UTP</p>
+    </footer>
+
+    <!-- ========== CARRITO LATERAL (lo controla js/main.js) ========== -->
+    <div class="fondo-oscuro" id="fondo-oscuro"></div>
+    <aside class="carrito" id="carrito" aria-label="Carrito de compras">
+        <div class="carrito-cabecera">
+            <h2>🛒 Tu carrito</h2>
+            <button type="button" class="btn-icono" id="btn-cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+        </div>
+        <ul class="lista-carrito" id="lista-carrito"></ul>
+        <div class="carrito-resumen">
+            <div class="fila-resumen"><span>Subtotal</span><span id="carrito-subtotal">S/ 0.00</span></div>
+            <div class="fila-resumen descuento"><span id="carrito-texto-descuento">Descuento</span><span id="carrito-descuento">- S/ 0.00</span></div>
+            <div class="fila-resumen total"><span>Total</span><span id="carrito-total">S/ 0.00</span></div>
+            <div class="carrito-botones">
+                <button type="button" class="btn btn-suave" id="btn-cupon">🏷️ Cupón</button>
+                <button type="button" class="btn btn-peligro" id="btn-vaciar">Vaciar</button>
+                <button type="button" class="btn btn-primario" id="btn-finalizar">Finalizar pedido</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Aviso flotante -->
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

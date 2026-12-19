@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artículos de limpieza y cabina de internet con calculadora de precios.">
+    <title>Limpieza e Internet | Servicios Generales - Grupo 22</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/catalogo.js" defer></script>
+    <script src="js/cotizador.js" defer></script>
+</head>
+<body>
+    <!-- ========== ENCABEZADO ========== -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="index.html" class="logo" aria-label="Ir al inicio">
+                <span class="logo-icono">G22</span>
+                <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+            </a>
+
+            <nav class="menu" id="menu-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería</a></li>
+                    <li><a href="fotografia.html">Fotografía</a></li>
+                    <li><a href="limpieza-internet.html" aria-current="page">Limpieza e Internet</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="acciones">
+                <button type="button" class="btn-icono" id="btn-tema" aria-label="Cambiar tema claro u oscuro">🌙</button>
+                <button type="button" class="btn-icono" id="btn-carrito" aria-label="Abrir carrito de compras">
+                    🛒<span class="contador-carrito" id="contador-carrito">0</span>
+                </button>
+                <button type="button" class="btn-icono btn-menu" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="cabecera-pagina">
+            <div class="contenedor">
+                <p class="migas"><a href="index.html">Inicio</a> / Limpieza e Internet</p>
+                <h1>Limpieza y Cabina de Internet</h1>
+                <p>Productos de limpieza de calidad y una cabina con internet rápido, impresiones y escaneos para tus trabajos.</p>
+                <div class="hero-botones">
+                    <a href="#productos" class="btn btn-primario">🧹 Artículos de limpieza</a>
+                    <a href="#cabina" class="btn btn-contorno">💻 Cabina de internet</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catálogo: las tarjetas se generan con JavaScript desde el arreglo PRODUCTOS (js/datos.js) -->
+        <section class="seccion" id="productos">
+            <div class="contenedor">
+                <div class="titulo-seccion">
+                    <span class="etiqueta">Limpieza</span>
+                    <h2>Artículos de limpieza</h2>
+                    <p>Detergentes, desinfectantes y más para tu hogar.</p>
+                </div>
+                <div class="barra-catalogo">
+                    <div class="filtros" id="filtros" aria-label="Filtrar por categoría"></div>
+                    <div class="buscador">
+                        <label for="buscador" class="solo-lector">Buscar producto</label>
+                        <input type="search" id="buscador" placeholder="Buscar producto...">
+                    </div>
+                </div>
+                <p class="resultado-catalogo" id="resultado-catalogo"></p>
+                <div class="grid-productos" id="catalogo" data-tienda="limpieza">
+                    <noscript><p class="mensaje-vacio">Activa JavaScript para ver el catálogo.</p></noscript>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cabina de internet: tabla de tarifas + calculadora (js/cotizador.js) -->
+        <section class="seccion seccion-alterna" id="cabina">
+            <div class="contenedor">
+                <div class="titulo-seccion revelar">
+                    <span class="etiqueta">Cabina de internet</span>
+                    <h2>Calcula cuánto pagarás</h2>
+                    <p>Escribe las cantidades y el total se calcula al instante.</p>
+                </div>
+                <div class="cotizador">
+                    <div>
+                        <div class="tabla-contenedor revelar">
+                            <table class="tabla">
+                                <caption>Tarifas de la cabina</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Servicio</th>
+                                        <th scope="col">Unidad</th>
+                                        <th scope="col">Precio</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        <tr>
+                            <th scope="row">Internet</th>
+                            <td>por hora</td>
+                            <td>S/ 1.50</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Impresión blanco y negro</th>
+                            <td>por hoja</td>
+                            <td>S/ 0.20</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Impresión a color</th>
+                            <td>por hoja</td>
+                            <td>S/ 0.80</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Escaneo</th>
+                            <td>por hoja</td>
+                            <td>S/ 0.50</td>
+                        </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <form class="panel" id="form-cabina">
+                            <div class="grid-campos">
+                            <div class="grupo-campo">
+                                <label for="cabina-internet">Horas de internet</label>
+                                <input type="number" id="cabina-internet" class="campo-cabina" min="0" max="500" value="0" data-precio="1.50" data-nombre="Horas de internet">
+                            </div>
+                            <div class="grupo-campo">
+                                <label for="cabina-bn">Impresiones B/N</label>
+                                <input type="number" id="cabina-bn" class="campo-cabina" min="0" max="500" value="0" data-precio="0.20" data-nombre="Impresiones B/N">
+                            </div>
+                            <div class="grupo-campo">
+                                <label for="cabina-color">Impresiones a color</label>
+                                <input type="number" id="cabina-color" class="campo-cabina" min="0" max="500" value="0" data-precio="0.80" data-nombre="Impresiones a color">
+                            </div>
+                            <div class="grupo-campo">
+                                <label for="cabina-escaneo">Escaneos</label>
+                                <input type="number" id="cabina-escaneo" class="campo-cabina" min="0" max="500" value="0" data-precio="0.50" data-nombre="Escaneos">
+                            </div>
+                            </div>
+                        </form>
+                    </div>
+                    <aside class="panel resumen-cotizacion" aria-live="polite">
+                        <h3>Resumen de la cabina</h3>
+                        <ul class="detalle-lista" id="detalle-cabina"></ul>
+                        <div class="total-grande"><span>Total</span><strong id="total-cabina">S/ 0.00</strong></div>
+                        <p class="nota" id="nota-cabina">Ingresa al menos una cantidad.</p>
+                        <button type="button" class="btn btn-primario btn-bloque" id="btn-agregar-cabina" disabled>Agregar al carrito</button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA (igual en todas las páginas) ========== -->
+    <footer class="pie">
+        <div class="contenedor pie-grid">
+            <div>
+                <a href="index.html" class="logo">
+                    <span class="logo-icono">G22</span>
+                    <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+                </a>
+                <p>Ferretería, cerrajería, fotografía, limpieza y cabina de internet: todo lo que tu hogar necesita en un solo lugar.</p>
+            </div>
+            <div>
+                <h2>Servicios</h2>
+                <ul>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería y llaves</a></li>
+                    <li><a href="fotografia.html">Galaxia Fotos</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e internet</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <ul>
+                    <li>📞 999 999 999</li>
+                    <li>✉️ contacto@serviciosgenerales.pe</li>
+                    <li>📍 Cerro Colorado, Arequipa</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="pie-copy">© <span id="anio">2026</span> Servicios Generales - Grupo 22 | Taller de Programación Web - UTP</p>
+    </footer>
+
+    <!-- ========== CARRITO LATERAL (lo controla js/main.js) ========== -->
+    <div class="fondo-oscuro" id="fondo-oscuro"></div>
+    <aside class="carrito" id="carrito" aria-label="Carrito de compras">
+        <div class="carrito-cabecera">
+            <h2>🛒 Tu carrito</h2>
+            <button type="button" class="btn-icono" id="btn-cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+        </div>
+        <ul class="lista-carrito" id="lista-carrito"></ul>
+        <div class="carrito-resumen">
+            <div class="fila-resumen"><span>Subtotal</span><span id="carrito-subtotal">S/ 0.00</span></div>
+            <div class="fila-resumen descuento"><span id="carrito-texto-descuento">Descuento</span><span id="carrito-descuento">- S/ 0.00</span></div>
+            <div class="fila-resumen total"><span>Total</span><span id="carrito-total">S/ 0.00</span></div>
+            <div class="carrito-botones">
+                <button type="button" class="btn btn-suave" id="btn-cupon">🏷️ Cupón</button>
+                <button type="button" class="btn btn-peligro" id="btn-vaciar">Vaciar</button>
+                <button type="button" class="btn btn-primario" id="btn-finalizar">Finalizar pedido</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Aviso flotante -->
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

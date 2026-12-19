@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cerrajería y Llaves: cerraduras, candados, copias de llaves y servicios.">
+    <title>Cerrajería | Servicios Generales - Grupo 22</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/catalogo.js" defer></script>
+</head>
+<body>
+    <!-- ========== ENCABEZADO ========== -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="index.html" class="logo" aria-label="Ir al inicio">
+                <span class="logo-icono">G22</span>
+                <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+            </a>
+
+            <nav class="menu" id="menu-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html" aria-current="page">Cerrajería</a></li>
+                    <li><a href="fotografia.html">Fotografía</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e Internet</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="acciones">
+                <button type="button" class="btn-icono" id="btn-tema" aria-label="Cambiar tema claro u oscuro">🌙</button>
+                <button type="button" class="btn-icono" id="btn-carrito" aria-label="Abrir carrito de compras">
+                    🛒<span class="contador-carrito" id="contador-carrito">0</span>
+                </button>
+                <button type="button" class="btn-icono btn-menu" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="cabecera-pagina">
+            <div class="contenedor">
+                <p class="migas"><a href="index.html">Inicio</a> / Cerrajería</p>
+                <h1>Cerrajería y Llaves</h1>
+                <p>Seguridad y confianza a tu servicio: cerraduras, candados, copias de llaves y servicios a domicilio.</p>
+                <figure class="banner">
+                    <img src="img/cerrajeria/banner.webp" alt="Banner de Cerrajería y Llaves" width="1600" height="349">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Carrusel de marcas: la lista se repite para que la animación sea continua -->
+        <section class="marcas" aria-label="Marcas con las que trabajamos">
+            <h2>Marcas con las que trabajamos</h2>
+            <ul class="pista-marcas">
+                <li><img src="img/marcas/yale.webp" alt="Yale" width="130" height="60"></li>
+                <li><img src="img/marcas/forperu.webp" alt="Forperú" width="130" height="60"></li>
+                <li><img src="img/marcas/assal.webp" alt="Assa Abloy" width="130" height="60"></li>
+                <li><img src="img/marcas/stanley.webp" alt="Stanley" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/yale.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/forperu.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/assal.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/stanley.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/yale.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/forperu.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/assal.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/stanley.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/yale.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/forperu.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/assal.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/stanley.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/yale.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/forperu.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/assal.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/stanley.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/yale.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/forperu.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/assal.webp" alt="" width="130" height="60"></li>
+                <li aria-hidden="true"><img src="img/marcas/stanley.webp" alt="" width="130" height="60"></li>
+            </ul>
+        </section>
+
+        <!-- Catálogo: las tarjetas se generan con JavaScript desde el arreglo PRODUCTOS (js/datos.js) -->
+        <section class="seccion" id="productos">
+            <div class="contenedor">
+                <div class="titulo-seccion">
+                    <span class="etiqueta">Catálogo</span>
+                    <h2>Productos y servicios de cerrajería</h2>
+                    <p>Filtra por categoría o busca por nombre. Los servicios se coordinan por teléfono.</p>
+                </div>
+                <div class="barra-catalogo">
+                    <div class="filtros" id="filtros" aria-label="Filtrar por categoría"></div>
+                    <div class="buscador">
+                        <label for="buscador" class="solo-lector">Buscar producto</label>
+                        <input type="search" id="buscador" placeholder="Buscar producto...">
+                    </div>
+                </div>
+                <p class="resultado-catalogo" id="resultado-catalogo"></p>
+                <div class="grid-productos" id="catalogo" data-tienda="cerrajeria">
+                    <noscript><p class="mensaje-vacio">Activa JavaScript para ver el catálogo.</p></noscript>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion seccion-alterna">
+            <div class="contenedor">
+                <div class="llamada-accion revelar">
+                    <h2>🚨 ¿Te quedaste fuera de casa?</h2>
+                    <p>Atendemos emergencias de apertura de puertas, incluso los domingos.</p>
+                    <a href="tel:999999999" class="btn">Llamar al 999 999 999</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA (igual en todas las páginas) ========== -->
+    <footer class="pie">
+        <div class="contenedor pie-grid">
+            <div>
+                <a href="index.html" class="logo">
+                    <span class="logo-icono">G22</span>
+                    <span class="logo-texto">Servicios Generales <small>Arequipa</small></span>
+                </a>
+                <p>Ferretería, cerrajería, fotografía, limpieza y cabina de internet: todo lo que tu hogar necesita en un solo lugar.</p>
+            </div>
+            <div>
+                <h2>Servicios</h2>
+                <ul>
+                    <li><a href="ferreteria.html">Ferretería</a></li>
+                    <li><a href="cerrajeria.html">Cerrajería y llaves</a></li>
+                    <li><a href="fotografia.html">Galaxia Fotos</a></li>
+                    <li><a href="limpieza-internet.html">Limpieza e internet</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contacto</h2>
+                <ul>
+                    <li>📞 999 999 999</li>
+                    <li>✉️ contacto@serviciosgenerales.pe</li>
+                    <li>📍 Cerro Colorado, Arequipa</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Síguenos</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="pie-copy">© <span id="anio">2026</span> Servicios Generales - Grupo 22 | Taller de Programación Web - UTP</p>
+    </footer>
+
+    <!-- ========== CARRITO LATERAL (lo controla js/main.js) ========== -->
+    <div class="fondo-oscuro" id="fondo-oscuro"></div>
+    <aside class="carrito" id="carrito" aria-label="Carrito de compras">
+        <div class="carrito-cabecera">
+            <h2>🛒 Tu carrito</h2>
+            <button type="button" class="btn-icono" id="btn-cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+        </div>
+        <ul class="lista-carrito" id="lista-carrito"></ul>
+        <div class="carrito-resumen">
+            <div class="fila-resumen"><span>Subtotal</span><span id="carrito-subtotal">S/ 0.00</span></div>
+            <div class="fila-resumen descuento"><span id="carrito-texto-descuento">Descuento</span><span id="carrito-descuento">- S/ 0.00</span></div>
+            <div class="fila-resumen total"><span>Total</span><span id="carrito-total">S/ 0.00</span></div>
+            <div class="carrito-botones">
+                <button type="button" class="btn btn-suave" id="btn-cupon">🏷️ Cupón</button>
+                <button type="button" class="btn btn-peligro" id="btn-vaciar">Vaciar</button>
+                <button type="button" class="btn btn-primario" id="btn-finalizar">Finalizar pedido</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Aviso flotante -->
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
